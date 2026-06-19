@@ -9,19 +9,24 @@
       "<!(node -e \"require('fuse-shared-library/lib')\")",
     ],
     "sources": [
-      "fuse-native.c"
+      "fuse-native-bun.c"
     ],
     'xcode_settings': {
       'OTHER_CFLAGS': [
         '-g',
         '-O3',
         '-Wall'
-      ]
+      ],
+      'OTHER_LDFLAGS': ['-lpthread']
     },
     'cflags': [
       '-g',
       '-O3',
       '-Wall'
+    ],
+    'ldflags': [
+      '-Wl,-rpath,$$ORIGIN',
+      '-lpthread'
     ],
   }, {
     "target_name": "postinstall",
